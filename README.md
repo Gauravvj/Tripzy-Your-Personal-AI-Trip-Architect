@@ -20,4 +20,3 @@ pip install -r requirements.txt
 ```
 
 
-postgresql://gaurav:yZYJrli1n7WXRokXiumtcleDq6ft8LpN@dpg-dcnnl12vcj2c73e9e590-a.oregon-postgres.render.com/agentmemory_weyt
