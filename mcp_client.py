@@ -28,7 +28,12 @@ AVIATION_STACK_API_KEY = (
     or os.getenv("AVIATIONSTACK_API_KEY")
 )
 
-OPENWEATHER_API_KEY = os.getenv("OPENWEATHER_API_KEY")
+_raw_openweather = (
+    os.getenv("OPENWEATHER_API_KEY")
+    or os.getenv('"OPENWEATHER_API_KEY"')
+    or ""
+)
+OPENWEATHER_API_KEY = _raw_openweather.strip().strip('"').strip("'") or None
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
 WEATHER_SERVER_PATH = BASE_DIR / "custom_weather_mcp_server.py"
@@ -66,8 +71,9 @@ def _subprocess_env(**updates: str | None) -> dict[str, str]:
 # =========================================================
 
 llm = ChatGroq(
-    model="llama-3.3-70b-versatile",
+    model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
     api_key=_require_env("GROQ_API_KEY", GROQ_API_KEY),
+    reasoning_effort="low",
 )
 
 
@@ -315,7 +321,7 @@ Return only the destination name.
 Do not add any explanation.
 """
 
-    response = llm.invoke(prompt)
+    response = llm.invoke(prompt, max_tokens=200)
 
     destination = str(
         response.content

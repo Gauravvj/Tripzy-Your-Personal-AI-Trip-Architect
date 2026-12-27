@@ -12,9 +12,12 @@ load_dotenv(BASE_DIR / ".env")
 
 mcp = FastMCP("Weather MCP Server")
 
-OPENWEATHER_API_KEY = os.getenv(
-    "OPENWEATHER_API_KEY"
+_raw_openweather = (
+    os.getenv("OPENWEATHER_API_KEY")
+    or os.getenv('"OPENWEATHER_API_KEY"')
+    or ""
 )
+OPENWEATHER_API_KEY = _raw_openweather.strip().strip('"').strip("'") or None
 
 REQUEST_TIMEOUT_SECONDS = 20
 
